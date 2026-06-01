@@ -1,0 +1,10 @@
+stages:
+  - test
+
+test-backend:
+  image: python:3.10
+  stage: test
+  script:
+    - cd backend
+    - pip install -r requirements.txt
+    - python -m unittest discover
