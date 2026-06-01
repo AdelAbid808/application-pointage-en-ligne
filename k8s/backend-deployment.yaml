@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: time-tracking
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        image: yourusername/time-tracking-backend:latest
+        env:
+        - name: MONGO_URI
+          value: "mongodb://mongo:27017/time-tracking"
+        ports:
+        - containerPort: 5000

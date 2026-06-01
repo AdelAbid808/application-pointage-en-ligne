@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: time-tracking
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/votreusername/time-tracking-app.git
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: time-tracking
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

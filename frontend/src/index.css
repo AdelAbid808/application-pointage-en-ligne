@@ -1,0 +1,81 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.login-container, .app-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 40px 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 25px;
+  color: #333;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  padding: 14px 24px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.checkin {
+  background: #28a745;
+  color: white;
+}
+
+.checkout {
+  background: #dc3545;
+  color: white;
+}
+
+.checkin:hover, .checkout:hover {
+  transform: scale(1.05);
+}
+
+.history {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+
+.history li {
+  padding: 12px 15px;
+  background: #f8f9fa;
+  margin: 8px 0;
+  border-radius: 8px;
+  text-align: left;
+  border-left: 5px solid #667eea;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
