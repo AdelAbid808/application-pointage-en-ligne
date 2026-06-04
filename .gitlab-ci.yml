@@ -1,10 +1,33 @@
 stages:
   - test
+  - build
 
 test-backend:
   image: python:3.10
   stage: test
+  before_script:
+    - python -m pip install --upgrade pip
   script:
     - cd backend
     - pip install -r requirements.txt
-    - python -m unittest discover
+    - python -m unittest discover -v
+
+build-backend:
+  stage: build
+  image: docker:24
+  services:
+    - docker:24-dind
+  variables:
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    - docker build -t time-tracking-backend ./backend
+
+build-frontend:
+  stage: build
+  image: docker:24
+  services:
+    - docker:24-dind
+  variables:
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    - docker build -t time-tracking-frontend ./frontend
